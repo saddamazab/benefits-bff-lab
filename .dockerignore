@@ -1,0 +1,6 @@
+*
+!*.csproj
+!*.cs
+!index.html
+!screen.js
+!styles.css

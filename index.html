@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Benefits overview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/screen.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><span aria-hidden="true">◩</span> Group benefits</strong>
+    <span>Microservices lab</span>
+  </header>
+  <main>
+    <div class="toolbar">
+      <h1>Monthly overview</h1>
+      <form>
+        <label>Group
+          <select id="group">
+            <option value="grove">Grove Works</option>
+            <option value="aster">Aster Lab</option>
+            <option value="mesa">Mesa Studio</option>
+          </select>
+        </label>
+        <button>Refresh</button>
+      </form>
+    </div>
+    <section aria-label="Monthly total">
+      <div class="summary">
+        <div><p>Monthly estimate</p><b id="total">—</b></div>
+        <div><p>Enrolled seats</p><b id="seats">—</b></div>
+        <div><p>Rate revision</p><b id="revision">—</b></div>
+      </div>
+      <div id="state" role="status">Loading both services…</div>
+      <table>
+        <caption>Plan breakdown in SAR</caption>
+        <thead><tr>
+          <th scope="col">Plan</th><th scope="col">Per seat</th>
+          <th scope="col">Seats</th><th scope="col">Monthly</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <aside>
+      <h2>Try a different group</h2>
+      <p>Grove Works has 100 seats. Aster Lab has a confirmed count of zero.
+      Mesa Studio has rates and seat counts from different revisions. A dash means a value could not be confirmed.</p>
+      <a href="/v1/groups/grove/overview" id="api">Inspect the JSON response</a>
+    </aside>
+    <footer>Fictional groups and prices. This is a local engineering exercise.</footer>
+  </main>
+</body>
+</html>

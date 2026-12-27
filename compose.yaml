@@ -1,0 +1,20 @@
+services:
+  bff:
+    build: .
+    environment:
+      ROLE: bff
+      CATALOGUE_URL: http://catalogue:8080
+      ENROLLMENT_URL: http://enrollment:8080
+      BUDGET_MS: 900
+    ports:
+      - "127.0.0.1:5190:8080"
+    depends_on: [catalogue, enrollment]
+  catalogue:
+    build: .
+    environment:
+      ROLE: catalogue
+  enrollment:
+    build: .
+    environment:
+      ROLE: enrollment
+      LAB_DELAY_MS: ${LAB_DELAY_MS:-0}
